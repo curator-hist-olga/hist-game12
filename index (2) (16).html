@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Галицький трамвай</title>
+<meta name="claude:search" content="Гра з історії України для підготовки до НМТ: українські землі у складі Австро-Угорщини, друга половина XIX ст. і 1900–1914 рр. Гравець веде червоний трамвай повз силуети Львова, відповідаючи на запитання про дати, персоналії, поняття, хронологію та відповідності. Є експрес-режим, повторення помилок і шпаргалка. Вікторина, квіз, quiz, trainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1022);--ink:light-dark(#2c1431,#f8ecf3);--soft:light-dark(#f7e9ef,#33203a);--mut:light-dark(#6d5272,#c9aecb);--red:#c4203b;--link:light-dark(#b0142f,#ff8d9b);--ok:light-dark(#0b6e55,#5fdcb4);--okb:light-dark(#d5f3e9,#123f36);--nob:light-dark(#ffe0e0,#54202d);--sky:light-dark(#ffb08e,#32184a);--sky2:light-dark(#ffe0b0,#8e3a63);--far:light-dark(#e98a83,#53285f);--mid:light-dark(#9c4470,#3a1a4b);--near:light-dark(#5d2456,#22102f);--sun:#ffd34d;--win:light-dark(#ffd88a,#ffd34d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(21px,4.5vw,30px)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;text-align:start}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.w{max-width:860px;margin:auto;padding:24px 16px 48px}
+.go{background:var(--red);color:#fff;font-weight:700;border-radius:12px;padding:12px 22px;text-align:center}
+.go:disabled{opacity:.45;cursor:default}
+.alt{background:var(--soft);font-weight:600;border-radius:12px;padding:12px 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#scene{position:relative;height:clamp(300px,46vh,430px);overflow:hidden;background:var(--sky)}
+#scene>svg{position:absolute;bottom:0;left:50%;height:100%;width:auto;aspect-ratio:1200/430;transform:translateX(-50%);overflow:visible}
+#scene h1{position:absolute;left:0;right:0;top:20px;padding:0 16px;text-align:center;font-size:clamp(28px,7vw,50px);color:light-dark(#3c1140,#fff)}
+#scene p{position:absolute;left:0;right:0;top:calc(30px + clamp(28px,7vw,50px));margin:0;padding:0 16px;text-align:center;font-weight:600;color:light-dark(#3c1140,#fff)}
+#tram{position:absolute;bottom:12px;width:172px;left:calc((100% - 172px)*var(--p,.5));transition:left .9s cubic-bezier(.4,0,.2,1)}
+#tram svg{display:block;width:100%;overflow:visible}
+#tram.bad{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+body.play #scene{height:170px}body.play #scene h1,body.play #scene p{display:none}body.play #tram{width:132px;left:calc((100% - 132px)*var(--p,0))}
+</style>
+<header id="scene">
+<svg viewBox="0 0 1200 430" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<path fill="url(#g)" d="M-1200 0h3600v430h-3600z"/><circle cx="800" cy="205" r="62" fill="var(--sun)"/>
+<g id="art"><path fill="var(--far)" d="M0 330Q120 250 260 285T480 215Q560 185 640 235T900 275T1200 235V430H0z"/>
+<g fill="var(--mid)"><path d="M0 300h70v-22l30-24 30 24v22h50v-40h60v-20l25-20 25 20v60h60V430H0z"/>
+<path d="M560 430V190h8v-14h10v-24l22-20 22 20v24h10v14h8v240zM598 104h4v32h-4z"/><path d="M500 300h200v130H500z"/>
+<path d="M340 430V300h30v-60l14-46 14 46v60h60v130z"/>
+<path d="M760 430V310h40q0-26 26-34v-12h8v12q26 8 26 34h30q4-54 50-62v-18h8v18q46 8 50 62h30q0-26 26-34v-12h8v12q26 8 26 34h112v120z"/></g>
+<g fill="var(--near)"><path d="M0 352h90v-20h80v30h100l35-30 35 30h70v-18h90v24h110v-20h70v14h90l30-26 30 26h110v-22h90v26h80v-14h90v56h0V430H0z"/></g>
+<g fill="var(--win)"><path d="M592 164h16v16h-16zM584 215h10v18h-10zM606 215h10v18h-10zM530 320h10v14h-10zM660 320h10v14h-10zM379 262h10v20h-10zM30 312h10v14H30zM205 290h10v16h-10zM940 300h12v24h-12zM910 300h12v24h-12zM970 300h12v24h-12z"/></g>
+<path fill="var(--near)" d="M0 385h1200v45H0z"/><path stroke="var(--sky2)" stroke-width="4" d="M0 414h1200"/><path stroke="var(--sky2)" stroke-width="2" opacity=".6" d="M0 422h1200"/></g><use href="#art" transform="scale(-1 1)"/><use href="#art" transform="translate(2400) scale(-1 1)"/>
+</svg>
+<div id="tram" aria-hidden="true"><svg viewBox="0 0 220 130">
+<path d="M110 26 96 10l22-10" fill="none" stroke="#2c1431" stroke-width="4"/>
+<path d="M24 38q4-14 24-14h124q20 0 24 14z" fill="#7d1029"/>
+<path d="M18 36h184v70q0 6-8 6H26q-8 0-8-6z" fill="#fff0cf"/><path d="M18 74h184v32q0 6-8 6H26q-8 0-8-6z" fill="#c4203b"/><path d="M18 98h184v8q0 6-8 6H26q-8 0-8-6z" fill="#8f1530"/>
+<path d="M18 74h184v4H18z" fill="#ffd34d"/>
+<path d="M26 44h26v26H26zM60 44h30v26H60zM96 44h30v26H96zM132 44h30v26h-30zM170 44h26v26h-26z" fill="#38507e"/>
+<path d="M26 44h14L26 60zM60 44h16L60 62zM96 44h16L96 62zM132 44h16l-16 18zM170 44h12l-12 16z" fill="#7fa3cf"/>
+<circle cx="76" cy="60" r="7" fill="#f3c19c"/><path d="M67 56q9-12 18 0z" fill="#2c1431"/><circle cx="112" cy="61" r="7" fill="#f3c19c"/><path d="M103 60q9-17 18 0l-2-1q-7-6-14 0z" fill="#ffd34d"/>
+<circle cx="183" cy="59" r="7" fill="#f3c19c"/><path d="M174 55h19l-3-7h-13z" fill="#2c1431"/>
+<text x="110" y="94" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="13" fill="#fff">1868–1914</text>
+<circle cx="199" cy="90" r="5" fill="#ffd34d"/><g fill="#2c1431"><circle cx="62" cy="114" r="13"/><circle cx="158" cy="114" r="13"/></g><g fill="#a88fae"><circle cx="62" cy="114" r="5"/><circle cx="158" cy="114" r="5"/></g></svg></div>
+<h1>Галицький трамвай</h1>
+</header>
+<style>
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{border-radius:11px;padding:8px 6px;text-align:center;font-weight:600;line-height:1.25}.seg button small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg [aria-pressed=true] small{color:inherit}
+.big{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 26px}.big .go{flex:2 1 230px;font-size:18px}.big .alt{flex:1 1 200px;text-align:center}
+#route{list-style:none;margin:14px 0 34px;padding:0}#route li{position:relative}
+#route li::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:8px;background:var(--red)}#route li:first-child::before{top:50%}#route li:last-child::before{bottom:50%}
+#route button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 10px 12px 0;border-radius:12px}
+#route button:hover{background:var(--soft)}#route i{position:relative;width:26px;height:26px;margin-left:9px;border-radius:50%;background:var(--bg);border:6px solid var(--ink)}#route .full i{background:var(--sun)}
+#route b{display:block;font-size:18px}#route span span{color:var(--mut)}#route em{font-style:normal;font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:14px}.notes h3{font-size:17px;margin-bottom:8px}
+.notes dl{margin:0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 10px}.notes dt{font-weight:700;color:var(--link)}.notes dd{margin:0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:10px 0}
+</style>
+<main class="w" id="home">
+<div class="seg" id="seg" role="group" aria-label="Тема"><button data-t="0">Обидві<small>теми разом</small></button><button data-t="16">Тема 16<small>II пол. XIX ст.</small></button><button data-t="19">Тема 19<small>1900–1914 рр.</small></button></div>
+<div class="big"><button class="go" id="exp">Експрес: змішані завдання</button><button class="alt" id="rev"></button></div>
+<h2>Маршрут</h2><ol id="route"></ol>
+<details id="cheat"><summary>Шпаргалка: дати, люди, поняття</summary><div class="notes" id="notes"></div></details>
+</main>
+<style>
+#top{display:flex;align-items:center;gap:12px;margin-bottom:14px}#top b{flex:1}#top .alt{padding:8px 14px}
+#dots{display:flex;gap:5px;margin-bottom:22px}#dots i{flex:1;height:8px;border-radius:4px;background:var(--soft)}#dots .y{background:var(--ok)}#dots .n{background:var(--red)}#dots .h{background:var(--sun)}#dots .c{background:var(--ink)}
+#q{font:700 clamp(19px,4.6vw,25px)/1.3 Onest,sans-serif;margin:0 0 6px}#tip{color:var(--mut);margin:0 0 16px}
+.opts{display:grid;gap:10px}.opts.yrs{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.yrs button{text-align:center;font:700 22px Unbounded,sans-serif;padding:18px 8px}
+.opts button{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-weight:600;border:2px solid transparent}.opts.yrs button{justify-content:center}
+.opts button:not(:disabled):hover,.opts .on{border-color:var(--ink)}.opts button:disabled{cursor:default}
+.opts .y{background:var(--okb);border-color:var(--ok)}.opts .n{background:var(--nob);border-color:var(--red)}
+.k{flex:none;min-width:30px;height:30px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-weight:700;padding:0 6px}
+.clues{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:8px}.clues li{background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px}
+.sub{font-weight:700;margin:18px 0 8px}
+#fb{margin-top:18px;border-radius:14px;padding:16px;background:var(--okb)}#fb.bad{background:var(--nob)}#fb p{margin:4px 0 0}#fb b{font-size:18px}
+#act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}#act .go{flex:1 1 200px}
+#end .sc{font:700 clamp(54px,16vw,96px)/1 Unbounded,sans-serif;margin:10px 0}#miss{padding:0;list-style:none;display:grid;gap:10px}#miss li{background:var(--soft);border-radius:12px;padding:14px 16px}#miss b{display:block}
+</style>
+<main class="w" id="game" hidden>
+<div id="top"><b id="sc"></b><button class="alt" id="snd"></button><button class="alt" id="quit">Вийти</button></div>
+<div id="dots" aria-hidden="true"></div><h2 id="q" tabindex="-1"></h2><p id="tip"></p><div id="body"></div>
+<div id="fb" role="status" hidden></div><div id="act"></div>
+</main>
+<main class="w" id="end" hidden><h2 id="et"></h2><div class="sc" id="es"></div><p id="em"></p><div class="big" id="ea"></div><ul id="miss"></ul></main>
+<style>
+@media(min-width:760px){.w{padding:32px 32px 64px}#tram{width:215px;left:calc((100% - 215px)*var(--p,.5))}body.play #scene{height:210px}body.play #tram{width:165px;left:calc((100% - 165px)*var(--p,0))}
+#game .opts:not(.yrs){grid-template-columns:repeat(2,minmax(0,1fr))}.opts.yrs{grid-template-columns:repeat(4,minmax(0,1fr))}#act .go{flex:0 1 300px}.clues li{font-size:17px}}
+@media(min-width:1000px){.w{max-width:1040px}#route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:40px}#route li:nth-child(4)::before{top:50%}#route li:nth-child(3)::before{bottom:50%}}
+@media(max-height:520px){#scene{height:190px}#scene h1{top:10px;font-size:26px}#tram{width:130px;left:calc((100% - 130px)*var(--p,.5))}body.play #scene{height:96px}body.play #tram{width:100px;left:calc((100% - 100px)*var(--p,0))}}
+@media(max-width:360px){#top .alt{padding:8px 10px}.opts.yrs button{font-size:19px}}
+</style>
+<script>
+{
+const $=i=>document.getElementById(i);
+const STOPS=[['d','Дати','Подія → рік і рік → подія, лише з програми'],['w','Хто я?','Три підказки: що менше відкриєш, то більше балів'],['p','Поняття','Термін за означенням'],['s','Сортування','Чия ідея? Який період?'],['o','Хронологія','Розстав чотири події'],['n','Формат НМТ','Відповідності та три з семи']];
+const P={r:'Юліан Романчук',b:'Юліан Бачинський',f:'Іван Франко',o:'Олександр Барвінський',y:'Юрій Федькович',a:'Андрей Шептицький',i:'Іван Боберський',k:'Кирило Трильовський'};
+const Q=[];
+const add=(k,t,y,o)=>Q.push({id:k+Q.filter(q=>q.k===k).length,k,t,y,...o});
+// дати: лише ті, що названі в програмі НМТ (теми 16 і 19)
+const EV=[[16,1868,'Створення у Львові товариства «Просвіта»','«Просвіту» заснували народовці.'],
+[16,1873,'Створення у Львові Літературного товариства імені Тараса Шевченка','1873 р. — Літературне товариство, а з 1892 р. — уже Наукове.'],
+[16,1890,'Створення Русько-української радикальної партії','РУРП — перша українська політична партія. Серед засновників — Іван Франко.'],
+[16,1892,'Літературне товариство імені Тараса Шевченка стало Науковим','Створене 1873 р. як Літературне, з 1892 р. — Наукове товариство імені Тараса Шевченка (НТШ).'],
+[16,1899,'Створення Української національно-демократичної партії','УНДП і УСДП виникли одного року — 1899-го.'],
+[16,1899,'Створення Української соціал-демократичної партії','УСДП і УНДП виникли одного року — 1899-го.'],
+[19,1900,'Обрання Андрея Шептицького митрополитом УГКЦ','Ця дата відкриває тему 19.'],
+[19,1907,'Впровадження в Австро-Угорській імперії загального виборчого права для чоловіків','Жінки права голосу тоді не отримали.']];
+const YR=[1868,1873,1890,1892,1899,1900,1907];
+EV.forEach(([t,y,q,e])=>add('d',t,'one',{q,a:''+y,d:YR.filter(x=>x!==y).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y)).slice(0,3).map(String),e,yr:1}));
+EV.forEach(([t,y,a,e])=>add('d',t,'one',{q:'Яка подія відбулася '+y+' р.?',a,pd:EV.filter(x=>x[1]!==y).map(x=>x[2]),d:[],e}));
+// персоналії
+[['r',16,['Я народовець, громадський діяч і педагог, один зі співзасновників «Просвіти» та згодом її голова.','Я очолював Народну Раду — політичну організацію народовців.','Я виголосив у Галицькому сеймі заяву, що започаткувала «нову еру».'],'Романчук — голова Народної Ради; його промова в Галицькому сеймі започаткувала «нову еру».'],
+['b',16,['Я публіцист, соціал-демократ, а починав у лавах радикалів.','Я також досліджував українську імміграцію у США.','У праці «Україна irredenta» я обґрунтував ідею політичної самостійності України.'],'Бачинський = «Україна irredenta».'],
+['f',16,['Я письменник, учений і політик; за соціалістичні погляди мене не раз заарештовували.','Разом із Михайлом Павликом я стояв біля витоків Русько-української радикальної партії.','Я автор «Каменярів» і «Захара Беркута».'],'Франко — співзасновник РУРП (1890 р.).'],
+['o',16,['Я педагог, історик і політик, автор шкільних підручників.','Я був одним із головних ініціаторів «нової ери» і сприяв запрошенню Михайла Грушевського до Львова.','Я перший голова Наукового товариства імені Шевченка (НТШ).'],'Барвінський — перший голова НТШ та один з ініціаторів «нової ери». Не плутай з братом Володимиром, першим редактором «Діла».'],
+['y',16,['Я письменник, який служив офіцером в австрійському війську.','Я писав про життя гуцулів, а сучасники порівнювали мене з Шевченком.','Я діяч національного відродження на Буковині, перший редактор газети «Буковина».'],'Федькович — це Буковина, а не Галичина.'],
+['a',19,['Я походив зі знатного роду й обрав чернече життя у василіян.','Я опікувався культурою: завдяки мені постав Національний музей у Львові.','З 1900 р. я обраний митрополитом УГКЦ.'],'Шептицький підтримував освіту, мистецтво та вимогу українського університету у Львові.'],
+['i',19,['Я педагог, учитель гімназії у Львові.','Мої учні грали у «копаний м’яч» і «ситківку»: я творив українську спортивну термінологію.','Я очолював «Сокіл-Батько», мене називають батьком української фізичної культури.'],'Боберський = «Сокіл» і український спорт.'],
+['k',19,['Я адвокат і політик, діяч радикальної партії.','Я обирався до австрійського парламенту й працював серед селян Покуття.','Я засновник товариств «Січ».'],'Трильовський = «Січ».']
+].forEach(([a,t,c,e])=>add('w',t,'who',{q:'Хто я?',a:P[a],d:Object.values(P).filter(x=>x!==P[a]),c,e}));
+// поняття
+[[16,'Виїзд населення за кордон у пошуках заробітку й кращих умов життя','трудова еміграція',['політична еміграція','депортація','коренізація'],'Галичани, буковинці й закарпатці виїздили до США, Канади, Бразилії. Причини: малоземелля, безробіття, перенаселення села.'],
+[16,'Добровільне об’єднання людей для спільного господарювання, збуту чи кредитування','кооперація',['індустріалізація','монополізація','колективізація'],'У другій половині XIX ст. кооперативний рух на західноукраїнських землях лише зароджувався.'],
+[16,'Течія, що вважала галицьких русинів частиною «єдиного російського народу»','москвофіли',['народовці','радикали','новоерівці'],'Вони орієнтувалися на Російську імперію та вживали «язичіє».'],
+[16,'Течія, що вважала галичан частиною окремого українського народу й розвивала живу народну мову','народовці',['москвофіли','полонофіли','консерватори'],'Народовці заснували «Просвіту», видавали «Правду» й «Діло».'],
+[16,'Молоді діячі, які критикували і народовців, і москвофілів, поєднували національні вимоги із соціалістичними ідеями','радикали',['москвофіли','українофіли','новоерівці'],'1890 р. вони створили РУРП.'],
+[16,'Спроба порозуміння частини народовців з австрійською владою та польськими політиками Галичини','«нова ера»',['«весна народів»','«органічна праця»','«культуркампф»'],'Її пов’язують з Юліаном Романчуком та Олександром Барвінським.'],
+[16,'Організація однодумців, що має програму та бореться за участь у владі','партія',['кооператив','братство','просвітницьке товариство'],'Перша в українців — РУРП, 1890 р.'],
+[16,'Прихильники розвитку української мови, культури та національної самобутності в XIX ст.','українофіли',['москвофіли','ліберали','централісти'],'Термін уживали щодо діячів і Наддніпрянщини, і Галичини.'],
+[19,'Право всіх дорослих громадян обирати незалежно від майнового стану','загальне виборче право',['майновий ценз','станове представництво','парламентська недоторканність'],'В Австро-Угорщині 1907 р. воно поширилося лише на чоловіків.'],
+[19,'Українське гімнастичне товариство, яке очолював Іван Боберський','«Сокіл»',['«Пласт»','«Січ»','«Просвіта»'],'Боберський розвивав українську фізичну культуру та спорт.'],
+[19,'Молодіжна організація, створена на засадах скаутингу','«Пласт»',['«Січ»','«Сокіл»','«Просвіта»'],'Назва походить від козаків-пластунів.'],
+[19,'Селянське спортивно-пожежне товариство, засноване радикалом Кирилом Трильовським','«Січ»',['«Пласт»','«Сокіл»','«Сільський господар»'],'«Січ» поєднувала фізичне виховання, пожежну справу та козацькі традиції.']
+].forEach(([t,q,a,d,e])=>add('p',t,'one',{q,a,d,e}));
+// сортування
+const T3=['Москвофіли','Народовці','Радикали'],T2=['Друга половина XIX ст.','1900–1914 рр.'],T4=['«Сокіл»','«Січ»','«Пласт»'];
+[[16,'Орієнтація на Російську імперію',T3,0,'Москвофіли вважали галицьких русинів частиною «єдиного російського народу».'],[16,'Уживання штучного «язичія» замість народної мови',T3,0,'«Язичіє» — ознака москвофільських видань.'],[16,'Заснування «Просвіти»',T3,1,'«Просвіта», 1868 р., постала як противага москвофільству.'],[16,'Газета «Діло»',T3,1,'«Діло» — провідне видання народовців.'],[16,'Створення РУРП',T3,2,'Русько-українська радикальна партія, 1890 р.'],[16,'Поєднання ідей соціалізму та національної рівноправності',T3,2,'Так радикали критикували поміркованість народовців.'],
+[0,'Створення перших українських політичних партій у Галичині',T2,0,'РУРП — 1890 р., УНДП та УСДП — 1899 р.'],[0,'Створення УНДП та УСДП',T2,0,'1899 р. — ще XIX століття.'],[0,'Створення Наукового товариства імені Шевченка',T2,0,'Назву «Наукове» товариство має з 1892 р.'],[0,'Зародження кооперативного руху',T2,0,'Зародження — тема 16, подальший розвиток — тема 19.'],[0,'Обрання Андрея Шептицького митрополитом',T2,1,'1900 р.'],[0,'Загальне виборче право для чоловіків',T2,1,'1907 р.'],
+[19,'Іван Боберський',T4,0,'Він очолював «Сокіл-Батько».'],[19,'Кирило Трильовський',T4,1,'Він засновник «Січей».'],[19,'Скаутинг',T4,2,'«Пласт» — українська скаутська організація.'],[19,'Діяльність передусім серед селян, пожежна справа',T4,1,'«Січі» були гімнастично-пожежними товариствами.']
+].forEach(([t,q,o,a,e])=>add('s',t,'one',{q,a:o[a],fix:o,e}));
+// хронологія
+[[16,[0,1,2,4]],[16,[0,1,3,5]],[16,[1,2,3,4]],[16,[0,2,3,5]],[0,[1,2,6,7]],[0,[0,3,6,7]],[0,[2,4,6,7]],[0,[0,1,5,6]]
+].forEach(([t,v])=>add('o',t,'ord',{q:'Установи послідовність подій',v:v.map(i=>EV[i][2]),e:v.map(i=>EV[i][1]+' — '+EV[i][2]).join('; ')+'.'}));
+// НМТ
+const M=(t,q,pr,x,e)=>add('n',t,'mat',{q,pr,x,e}),C=(t,q,a,d,e)=>add('n',t,'mul',{q,a,d,e});
+M(16,'Установи відповідність між діячем і фактом біографії',[['Юліан Бачинський','автор «України irredenta»'],['Юрій Федькович','перший редактор газети «Буковина»'],['Юліан Романчук','голова Народної Ради'],['Олександр Барвінський','перший голова НТШ']],'засновник першої «Січі»','Зайвий факт — про Кирила Трильовського.');
+M(16,'Установи відповідність між роком і подією',[['1868','створення «Просвіти»'],['1873','створення Літературного товариства ім. Шевченка'],['1890','створення РУРП'],['1899','створення УНДП']],'обрання Андрея Шептицького митрополитом','Шептицького обрано 1900 р., це вже тема 19.');
+M(0,'Установи відповідність між діячем та організацією',[['Андрей Шептицький','УГКЦ'],['Іван Боберський','«Сокіл»'],['Кирило Трильовський','«Січ»'],['Іван Франко','РУРП']],'«Пласт»','«Пласт» — скаутська організація, з цими діячами її не співвідносимо.');
+C(19,'Обери три національні спортивно-фізкультурні організації',['«Сокіл»','«Січ»','«Пласт»'],['«Просвіта»','Наукове товариство ім. Шевченка','«Діло»','РУРП'],'«Просвіта» — культурно-освітнє товариство, НТШ — наукове, «Діло» — газета, РУРП — партія.');
+M(0,'Установи відповідність між поняттям і прикладом',[['Кооперація','створення спілок для збуту й кредиту'],['Трудова еміграція','виїзд селян до Канади'],['«Нова ера»','порозуміння народовців із владою'],['Загальне виборче право','виборча реформа 1907 р.']],'створення НТШ','НТШ — приклад наукового, а не господарського чи політичного руху.');
+C(16,'Обери три партії, створені в Галичині в 1890-х рр.',['Русько-українська радикальна партія','Українська національно-демократична партія','Українська соціал-демократична партія'],['Революційна українська партія','Українська народна партія','Товариство українських поступовців','Українська партія соціалістів-революціонерів'],'РУП, УНП, ТУП і УПСР діяли на Наддніпрянщині.');
+C(16,'Обери три причини трудової еміграції із західноукраїнських земель',['малоземелля та безземелля селян','аграрне перенаселення','нестача робочих місць у промисловості'],['швидка індустріалізація Галичини','столипінська аграрна реформа','скасування конституції','чинність Емського указу'],'Столипінська реформа та Емський указ стосувалися Російської імперії.');
+C(16,'Обери три західноукраїнські видання другої половини XIX ст.',['«Правда»','«Діло»','«Записки Наукового товариства імені Шевченка»'],['«Основа»','«Киевская старина»','«Рада»','«Хлібороб»'],'Решта видань пов’язана з Наддніпрянщиною або її діячами.');
+C(19,'Обери три напрями діяльності Андрея Шептицького до 1914 р.',['підтримка вимоги українського університету','заснування музею у Львові','допомога українським освітнім установам'],['створення РУРП','заснування першої «Січі»','редагування газети «Діло»','керівництво «Соколом-Батьком»'],'РУРП — Франко й Павлик, «Січ» — Трильовський, «Сокіл-Батько» — Боберський.');
+C(19,'Обери три риси економіки західноукраїнських земель на початку XX ст.',['видобуток нафти в Бориславі та Дрогобичі','переважання сільського господарства','значна роль іноземного капіталу'],['найвищий рівень індустріалізації в імперії','відсутність кооперативів','панування заможних фермерських господарств','відсутність трудової еміграції'],'Край лишався аграрним і був ринком збуту для розвиненіших провінцій імперії.');
+
+const by=Object.fromEntries(Q.map(q=>[q.id,q])),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const MAX={one:1,who:3,ord:3,mat:4,mul:3},KEY='galtram2';
+let D={best:{},bad:[],t:0,snd:true};try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+D.bad=D.bad.filter(i=>by[i]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+let S={v:'home'};
+const pool=k=>Q.filter(q=>q.k===k&&(!D.t||q.t===D.t));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,f)=>{const b=el('button',c,x);b.onclick=f;return b};
+let ac;const ding=g=>{if(!D.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();(g?[880,1175]:[220,180]).forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+i*.13;o.frequency.value=f;o.type=g?'sine':'triangle';v.gain.setValueAtTime(.12,s);v.gain.exponentialRampToValueAtTime(.001,s+.35);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+.4)})}catch(e){}};
+function start(m,ids){S={v:'play',m,ids,i:0,res:[],pts:0,max:ids.reduce((s,i)=>s+MAX[by[i].y],0)};deal();render();scrollTo(0,0)}
+function deal(){const q=by[S.ids[S.i]];S.done=false;S.got=0;S.pick=[];S.cl=1;S.sel=0;
+ if(q.pd)S.o=sh([q.a,...sh(q.pd).slice(0,3)]);else if(q.y==='one')S.o=q.fix||(q.yr?[q.a,...q.d].sort():sh([q.a,...q.d]));
+ if(q.y==='who')S.o=sh([q.a,...sh(q.d).slice(0,3)]);
+ if(q.y==='ord'){do S.o=sh(q.v);while(S.o.every((x,i)=>x===q.v[i]))}
+ if(q.y==='mat'){S.o=sh([...q.pr.map(p=>p[1]),q.x]);S.pick=[null,null,null,null]}
+ if(q.y==='mul')S.o=sh([...q.a,...q.d])}
+function express(){const g=(k,n)=>sh(pool(k)).slice(0,n);let a=[...g('d',3),...g('p',2),...g('s',2),...g('w',2),...g('o',1),...g('n',2)];start('x',a.map(q=>q.id))}
+function check(){const q=by[S.ids[S.i]],p=S.pick;let g=0;
+ if(q.y==='one')g=+(p[0]===q.a);
+ if(q.y==='who')g=p[0]===q.a?4-S.cl:0;
+ if(q.y==='ord')g=p.every((x,i)=>x===q.v[i])?3:+(p[0]===q.v[0])+(p[3]===q.v[3]);
+ if(q.y==='mat')g=q.pr.filter((r,i)=>p[i]===r[1]).length;
+ if(q.y==='mul')g=p.filter(x=>q.a.includes(x)).length;
+ const full=q.y==='who'?g>0:g===MAX[q.y];
+ S.done=true;S.got=g;S.pts+=g;S.res.push(full?'y':g?'h':'n');
+ D.bad=D.bad.filter(i=>i!==q.id);if(!full)D.bad.push(q.id);save();ding(full);
+ if(!full){$('tram').classList.add('bad');setTimeout(()=>$('tram').classList.remove('bad'),400)}
+ render();$('fb').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function next(){if(S.i+1<S.ids.length){S.i++;deal();render();$('q').focus({preventScroll:true});scrollTo(0,0)}else{S.v='end';if(S.m.length===1&&S.m!=='r'){const k=S.m+D.t;D.best[k]=Math.max(D.best[k]||0,Math.round(S.pts/S.max*100));save()}render();scrollTo(0,0)}}
+const bal=n=>n%10===1&&n%100!==11?'бал':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'бали':'балів';
+function home(){
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===D.t));
+ $('rev').textContent=D.bad.length?'Повторити помилки: '+D.bad.length:'Помилок для повторення немає';$('rev').disabled=!D.bad.length;
+ $('route').replaceChildren(...STOPS.filter(([k])=>pool(k).length).map(([k,n,s])=>{const li=el('li'),b=btn('','',()=>start(k,sh(pool(k)).slice(0,10).map(q=>q.id))),z=el('span'),r=D.best[k+D.t];z.append(el('b','',n),el('span','',s));b.append(el('i'),z,el('em','',r==null?'':r+'%'));if(r===100)b.classList.add('full');li.append(b);return li}))}
+function play(){const q=by[S.ids[S.i]],B=$('body'),A=$('act'),n=S.ids.length;
+ $('sc').textContent=S.pts+' '+bal(S.pts)+' із '+S.max;$('snd').textContent=D.snd?'Дзвінок: так':'Дзвінок: ні';
+ $('dots').replaceChildren(...S.ids.map((_,i)=>el('i',S.res[i]||(i===S.i?'c':''))));
+ $('q').textContent=q.q;B.replaceChildren();A.replaceChildren();
+ $('tip').textContent={one:q.fix?'Обери групу':q.yr?'Обери рік':q.pd?'Обери подію':q.k==='p'?'Обери термін':'',who:'Відповідь зараз коштує '+(4-S.cl)+' '+bal(4-S.cl),ord:'Торкайся подій від найдавнішої до найпізнішої',mat:'Обери рядок, потім пару до нього. Одна пара зайва',mul:'Познач рівно три варіанти'}[q.y];
+ const box=el('div','opts'+(q.yr?' yrs':'')),one=(x,f,c,k)=>{const b=btn(c,null,f);if(k!=null)b.append(el('span','k',k));b.append(el('span','',x));b.disabled=S.done;box.append(b);return b};
+ if(q.y==='who'){const c=el('ul','clues');q.c.slice(0,S.done?3:S.cl).forEach(x=>c.append(el('li','',x)));B.append(c)}
+ if(q.y==='one'||q.y==='who')S.o.forEach(x=>one(x,()=>{S.pick=[x];check()},S.done?x===q.a?'y':x===S.pick[0]?'n':'':''));
+ if(q.y==='ord')S.o.forEach(x=>{const i=S.pick.indexOf(x);one(x,()=>{i<0?S.pick.push(x):S.pick.splice(i,1);render()},S.done?q.v[i]===x?'y':'n':i>=0?'on':'',i<0?'·':i+1)});
+ if(q.y==='mul')S.o.forEach(x=>{const h=S.pick.includes(x),b=one(x,()=>{if(h)S.pick=S.pick.filter(y=>y!==x);else if(S.pick.length<3)S.pick.push(x);render()},S.done?q.a.includes(x)?'y':h?'n':'':h?'on':'',h?'✓':'·');b.setAttribute('aria-pressed',h)});
+ if(q.y==='mat'){const L='АБВГД';q.pr.forEach((r,i)=>one(r[0],()=>{S.sel=i;render()},S.done?S.pick[i]===r[1]?'y':'n':S.sel===i?'on':'',(i+1)+(S.pick[i]?' – '+L[S.o.indexOf(S.pick[i])]:'')));
+  B.append(box);B.append(el('div','sub','Пари'));const b2=el('div','opts');S.o.forEach((x,j)=>{const b=btn('',null,()=>{S.pick=S.pick.map(y=>y===x?null:y);S.pick[S.sel]=x;const e=S.pick.indexOf(null);if(e>=0)S.sel=e;render()});b.append(el('span','k',L[j]),el('span','',x));b.disabled=S.done;if(S.pick.includes(x)&&!S.done)b.style.opacity=.55;b2.append(b)});B.append(b2)}
+ else B.append(box);
+ const F=$('fb');F.hidden=!S.done;
+ if(S.done){const r=S.res[S.i];F.className=r==='y'?'':'bad';F.replaceChildren(el('b','',r==='y'?'Правильно, +'+S.got:r==='h'?'Частково, +'+S.got:'Неправильно'));
+  if(r!=='y'){const t=q.y==='mat'?q.pr.map(p=>p[0]+' — '+p[1]).join('; '):q.y==='mul'?q.a.join('; '):q.y==='ord'?'':q.a;if(t)F.append(el('p','','Правильна відповідь: '+t+'.'))}
+  F.append(el('p','',q.e));A.append(btn('go',S.i+1<n?'Їдемо далі':'Кінцева',next))}
+ else if(q.y==='who'){if(S.cl<3)A.append(btn('alt','Ще підказка (−1 бал)',()=>{S.cl++;render()}))}
+ else if(q.y!=='one'){const b=btn('go','Перевірити',check);b.disabled=q.y==='mat'?S.pick.includes(null):S.pick.length<(q.y==='ord'?4:3);A.append(b);if(q.y!=='mul')A.append(btn('alt','Скинути',()=>{S.pick=q.y==='mat'?[null,null,null,null]:[];S.sel=0;render()}))}
+ $('tram').style.setProperty('--p',(S.i+(S.done?1:0))/n)}
+function end(){const p=Math.round(S.pts/S.max*100),bad=S.ids.filter((_,i)=>S.res[i]!=='y');
+ $('et').textContent=p===100?'Рейс без жодної помилки':p>=75?'Прибули за розкладом':p>=45?'Доїхали із запізненням':'Трамвай повертається в депо';
+ $('es').textContent=p+'%';$('em').textContent=S.pts+' '+bal(S.pts)+' із '+S.max+'. '+(bad.length?'Нижче — те, що варто повторити.':'Усі відповіді правильні.');
+ $('ea').replaceChildren(...(bad.length?[btn('go','Повторити ці помилки',()=>start('r',sh(bad)))]:[]),btn(bad.length?'alt':'go','До маршруту',()=>{S={v:'home'};render();scrollTo(0,0)}));
+ $('miss').replaceChildren(...bad.map(i=>{const q=by[i],l=el('li');l.append(el('b','',q.y==='who'?q.a:q.a&&q.y==='one'?q.q+' — '+q.a:q.q),el('span','',(q.y==='mat'?q.pr.map(p=>p.join(' — ')).join('; ')+'. ':q.y==='mul'?q.a.join('; ')+'. ':'')+q.e));return l}));
+ $('tram').style.setProperty('--p',1)}
+function render(){document.body.classList.toggle('play',S.v==='play');['home','game','end'].forEach(i=>$(i).hidden=i!==({play:'game'}[S.v]||S.v));if(S.v==='home'){home();$('tram').style.setProperty('--p',.5)}else S.v==='play'?play():end()}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{D.t=+b.dataset.t;save();render()});
+$('exp').onclick=express;$('rev').onclick=()=>start('r',sh(D.bad).slice(0,12));$('quit').onclick=()=>{S={v:'home'};render()};$('snd').onclick=()=>{D.snd=!D.snd;save();render()};
+[['Дати: тема 16',EV.filter(x=>x[0]===16).map(x=>[x[1],x[2]])],['Дати: тема 19',EV.filter(x=>x[0]===19).map(x=>[x[1],x[2]])]].forEach(([h,r])=>{const d=el('div'),l=el('dl');r.forEach(([a,b])=>l.append(el('dt','',a),el('dd','',b)));d.append(el('h3','',h),l);$('notes').append(d)});
+[['Люди',Q.filter(q=>q.k==='w').map(q=>[q.a,q.a===P.r||q.a===P.o?q.c[1]+' '+q.c[2]:q.c[2]])],['Поняття',Q.filter(q=>q.k==='p').map(q=>[q.a,q.q])]].forEach(([h,r])=>{const d=el('div');d.append(el('h3','',h));r.forEach(([a,b])=>{const p=el('p');p.style.margin='0 0 8px';p.append(el('b','',a),document.createTextNode(' — '+(b.charAt(0)+b.slice(1)).replace(/\.?$/,'.')));d.append(p)});$('notes').append(d)});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,ver:2}));
+const boot=d=>{if(d&&d.ver===2&&d.v&&(d.v==='home'||d.ids?.every(i=>by[i])))S=d;render()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
